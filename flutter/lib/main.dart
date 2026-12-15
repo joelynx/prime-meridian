@@ -6,7 +6,8 @@ void main() => runApp(const PrimeMeridianFlutterApp());
 
 /// Minimal zero-Material runnable Flutter app proving the exact Dart core
 /// (`SeriesStore`, `ChartViewport`, `ScaleEngine`, `DrawCommand`) runs live
-/// on Flutter's Skia/Impeller/Web CustomPainter with pan, zoom, and ATR lock.
+/// on Flutter's Skia/Impeller/Web CustomPainter with cached base RepaintBoundary,
+/// pan, zoom, tap-to-pin, and Declared Floor $0 toggle.
 class PrimeMeridianFlutterApp extends StatelessWidget {
   const PrimeMeridianFlutterApp({super.key});
 
@@ -34,9 +35,15 @@ class _InteractiveChartPageState extends State<_InteractiveChartPage> {
   final ChartViewport _view = ChartViewport(800, 60, 10);
   final ScaleEngine _scale = ScaleEngine();
   ScaleMode _mode = ScaleMode.auto;
+  bool _unfolded = false;
   Pin? _pin;
   Offset? _hover;
   double _lastScale = 1.0;
+
+  Size _cachedSize = Size.zero;
+  int _baseRevision = 0;
+  int _builtRevision = -1;
+  List<DrawCommand> _baseCommands = const <DrawCommand>[];
 
   @override
   void initState() {
@@ -57,21 +64,35 @@ class _InteractiveChartPageState extends State<_InteractiveChartPage> {
     _view.anchor(rows.last.time + 60, 720);
   }
 
-  List<DrawCommand> _buildCommands(Size size) {
+  void _ensureBase(Size size) {
+    if (size == _cachedSize && _builtRevision == _baseRevision) return;
+    _cachedSize = size;
+    _builtRevision = _baseRevision;
+
     const left = 36.0;
     const top = 36.0;
     final right = math.max(left + 1, size.width - 84);
     final height = math.max(1.0, size.height - top - 32);
     _view.resize(right - left);
 
+    final out = <DrawCommand>[];
+    final p = Pen(DrawLayer.base, out);
+    p.rect(0, 0, size.width, size.height, 0xff10141d);
+    if (_store.length == 0) {
+      _baseCommands = out;
+      return;
+    }
+
     final atr = volatilityAtr(_store);
     final w = _view.window(_store);
     final r = _store.range(math.min(w.a, _store.length - 1), math.max(1, w.b));
     _scale.update(r.low, r.high, height, atr, _mode, 1 / 60, true);
-
-    final out = <DrawCommand>[];
-    final p = Pen(DrawLayer.base, out);
-    p.rect(0, 0, size.width, size.height, 0xff10141d);
+    final cropLow = _scale.price(height);
+    final cropHigh = _scale.price(0);
+    if (_unfolded && cropLow > 0) {
+      final u = unfoldedRange(cropLow, cropHigh, 1.0);
+      _scale.update(u.low, u.high, height, atr, ScaleMode.auto, 0, true);
+    }
 
     double py(double price) => top + _scale.y(price);
     double px(double time) => left + _view.x(time);
@@ -83,7 +104,19 @@ class _InteractiveChartPageState extends State<_InteractiveChartPage> {
       p.text(right + 10, y, tick.toStringAsFixed(2), 0xff8c99af);
     }
     p.line(right, top, right, top + height, 0xff293140);
-    p.line(left, top + height, right, top + height, 0xff293140);
+    if (!_unfolded && cropLow > 0) {
+      double prevX = left;
+      double prevY = top + height;
+      for (double x = left + 6, flip = 1; prevX < right; x += 6, flip = -flip) {
+        final nx = math.min(right, x);
+        final ny = nx >= right ? top + height : top + height + flip * 2.5;
+        p.line(prevX, prevY, nx, ny, 0xbb62708a, 1.2);
+        prevX = nx;
+        prevY = ny;
+      }
+    } else {
+      p.line(left, top + height, right, top + height, 0xff24c5a0);
+    }
 
     for (final g in _store.gaps) {
       final gx = math.max(left, px(g.from.toDouble()));
@@ -115,10 +148,23 @@ class _InteractiveChartPageState extends State<_InteractiveChartPage> {
         p.dot(pinX, top + 6, 4, 0xffa99aff);
       }
     }
+    _baseCommands = List<DrawCommand>.unmodifiable(out);
+  }
 
+  List<DrawCommand> _buildOverlay(Size size) {
+    const left = 36.0;
+    const top = 36.0;
+    final right = math.max(left + 1, size.width - 84);
+    final height = math.max(1.0, size.height - top - 32);
+    final out = <DrawCommand>[];
     final ov = Pen(DrawLayer.overlay, out);
-    ov.text(left + 6, 18, 'PRIME MERIDIAN · FLUTTER PORTABLE CORE (${_mode == ScaleMode.locked ? "ATR LOCK" : "AUTO"})', 0xffdbe3f2, 11);
-    if (_hover != null && _hover!.dx >= left && _hover!.dx <= right && _hover!.dy >= top && _hover!.dy <= top + height) {
+    final modeLabel = _unfolded ? 'TRUE ZERO (\$0)' : (_mode == ScaleMode.locked ? 'ATR LOCK' : 'AUTO');
+    ov.text(left + 6, 18, 'PRIME MERIDIAN · FLUTTER PORTABLE CORE ($modeLabel · double-tap to unfold)', 0xffdbe3f2, 11);
+    if (_hover != null &&
+        _hover!.dx >= left &&
+        _hover!.dx <= right &&
+        _hover!.dy >= top &&
+        _hover!.dy <= top + height) {
       ov.dash(_hover!.dx, top, _hover!.dx, top + height, 0xaa9caabe);
       ov.dash(left, _hover!.dy, right, _hover!.dy, 0xaa9caabe);
       final hp = _scale.price(_hover!.dy - top);
@@ -133,7 +179,8 @@ class _InteractiveChartPageState extends State<_InteractiveChartPage> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final size = Size(constraints.maxWidth, constraints.maxHeight);
-        final commands = _buildCommands(size);
+        _ensureBase(size);
+        final overlay = _buildOverlay(size);
         return MouseRegion(
           onHover: (e) => setState(() => _hover = e.localPosition),
           onExit: (_) => setState(() => _hover = null),
@@ -147,19 +194,22 @@ class _InteractiveChartPageState extends State<_InteractiveChartPage> {
                 } else {
                   _view.pan(d.focalPointDelta.dx);
                 }
+                _baseRevision++;
               });
             },
             onTapUp: (d) {
               setState(() {
                 _pin = _view.pinAt(_store, d.localPosition.dx - 36);
+                _baseRevision++;
               });
             },
             onDoubleTap: () {
               setState(() {
-                _mode = _mode == ScaleMode.auto ? ScaleMode.locked : ScaleMode.auto;
+                _unfolded = !_unfolded;
+                _baseRevision++;
               });
             },
-            child: ChartLayers(commands: commands),
+            child: ChartLayers.split(baseCommands: _baseCommands, overlayCommands: overlay),
           ),
         );
       },

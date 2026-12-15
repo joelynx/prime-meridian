@@ -142,6 +142,24 @@ void main() {
       sc.update(80, 120, 440, 3, ScaleMode.locked, 0, true);
       expect((sc.y(100) - sc.y(103) - 14).abs(), lessThan(1e-10));
     });
+
+    test('Declared Floor unfoldedRange and truncationRatio match TypeScript core', () {
+      final tr = truncationRatio(92, 98, 90);
+      expect(tr.apparentRatio, closeTo(4.0, 1e-12));
+      expect(tr.actualPct, closeTo(6.521739, 1e-5));
+
+      final u0 = unfoldedRange(90, 100, 0);
+      expect(u0.low, 90);
+      expect(u0.zoom, 10);
+      expect(u0.spanPct, 10);
+
+      final uMid = unfoldedRange(90, 100, 0.5);
+      expect(uMid.low, closeTo(100 - 10 * 3.1622776601683795, 1e-9));
+
+      final u1 = unfoldedRange(90, 100, 1);
+      expect(u1.low, 0);
+      expect(u1.high, 100);
+    });
   });
 
   testWidgets('Flutter CustomPainter renders full golden fixtures/scene.json from TypeScript core', (tester) async {

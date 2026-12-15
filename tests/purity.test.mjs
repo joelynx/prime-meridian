@@ -56,15 +56,21 @@ function collectDeclaredNames(sourceFile) {
   return declared
 }
 
-test('src/core/ AST is strictly pure, deterministic, and zero-dependency', async () => {
-  const coreDir = 'src/core'
-  const entries = await readdir(coreDir, { withFileTypes: true })
-  const tsFiles = entries.filter(e => e.isFile() && e.name.endsWith('.ts')).map(e => e.name).sort()
-  assert.ok(tsFiles.length >= 5, 'Expected core TypeScript modules')
+test('src/core/, src/modules/, and src/svg/ AST are strictly pure, deterministic, and zero-dependency', async () => {
+  const dirs = ['src/core', 'src/modules', 'src/svg']
+  const tsFiles = []
+  for (const dir of dirs) {
+    const entries = await readdir(dir, { withFileTypes: true })
+    for (const e of entries) {
+      if (e.isFile() && e.name.endsWith('.ts')) tsFiles.push(join(dir, e.name))
+    }
+  }
+  tsFiles.sort()
+  assert.ok(tsFiles.length >= 13, 'Expected core, module, and svg TypeScript files')
 
   const violations = []
   for (const file of tsFiles) {
-    const src = await readFile(join(coreDir, file), 'utf8')
+    const src = await readFile(file, 'utf8')
     const sf = ts.createSourceFile(file, src, ts.ScriptTarget.ES2022, true, ts.ScriptKind.TS)
     const declared = collectDeclaredNames(sf)
 

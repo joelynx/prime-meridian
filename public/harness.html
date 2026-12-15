@@ -2,24 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>API harness · Meridian</title>
+<title>API harness · Prime Meridian</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <header>
-  <a href="/" class="brand"><svg viewBox="0 0 36 32"><path fill="currentColor" stroke="none" d="M0 27 11 5h7L7 27zm11 0L22 5h7L18 27zm11 0 7-14 7 14z"/></svg>Meridian</a>
+  <a href="/" class="brand"><svg viewBox="0 0 36 32"><path fill="currentColor" stroke="none" d="M0 27 11 5h7L7 27zm11 0L22 5h7L18 27zm11 0 7-14 7 14z"/></svg>Prime Meridian</a>
   <nav><a href="/">Chart</a><a href="/bench">Benchmark</a><a href="/embed">Embed</a><a href="/harness" aria-current="page">Harness</a></nav>
 </header>
 <main class="page qa">
   <div class="actions">
-    <section><h1>Public API harness</h1><p>Eight checks against the shipped chart bundle. Keep this tab visible during the run.</p></section>
+    <section><h1>Public API harness</h1><p>Ten checks against the shipped chart bundle &amp; modular plugins. Keep this tab visible during the run.</p></section>
     <div class="spacer"></div>
     <button class="primary" id="run">Run all checks</button>
   </div>
   <div class="actions qa-banner">
     <strong id="banner" role="status">Ready</strong>
-    <progress id="progress" value="0" max="8" aria-label="Checks finished"></progress>
-    <span id="elapsed">0 / 8</span>
+    <progress id="progress" value="0" max="10" aria-label="Checks finished"></progress>
+    <span id="elapsed">0 / 10</span>
   </div>
   <div class="qa-layout">
     <ol id="checks"></ol>

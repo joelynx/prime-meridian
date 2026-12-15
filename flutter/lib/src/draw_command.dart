@@ -116,9 +116,9 @@ class DrawCommand {
         );
 
   factory DrawCommand.fromJson(Map<String, dynamic> c) {
-    double n(String k) => (c[k] as num).toDouble();
+    double n(String k, [double fallback = 0.0]) => (c[k] as num?)?.toDouble() ?? fallback;
     final layer = c['layer'] == 'overlay' ? DrawLayer.overlay : DrawLayer.base;
-    final color = (c['color'] as num).toInt();
+    final color = (c['color'] as num?)?.toInt() ?? 0xffdbe3f2;
     final x = n('x');
     final y = n('y');
     switch (c['kind']) {
@@ -140,7 +140,7 @@ class DrawCommand {
           x2: n('x2'),
           y2: n('y2'),
           color: color,
-          width: n('width'),
+          width: n('width', 1.0),
         );
       case 'circle':
         return DrawCommand.circle(
@@ -161,9 +161,9 @@ class DrawCommand {
           layer: layer,
           x: x,
           y: y,
-          text: c['text'] as String,
+          text: c['text'] as String? ?? '',
           color: color,
-          size: n('size'),
+          size: n('size', 11.0),
           align: align,
         );
       default:

@@ -2,6 +2,39 @@ import { bucket, type SeriesStore } from './SeriesStore.ts'
 
 export type Pin = { time: number; start: number; duration: number; price: number; fraction: number }
 export type ScaleMode = 'auto' | 'locked'
+
+/**
+ * Pure logarithmic floor unfold projection (Declared Floor).
+ * Given cropped visible bounds [low, high] with low > 0 and unfold t in [0, 1]:
+ *   E = high / (high - low)
+ *   span(t) = (high - low) * E^t
+ *   floor(t) = high - span(t)
+ * At t = 0: exact [low, high]. At t = 1: exact [0, high].
+ * Logarithmic interpolation keeps perceived collapse velocity uniform even at E > 200x.
+ */
+export function unfoldedRange(low: number, high: number, t: number) {
+  const span = high - low
+  if (low <= 0 || span <= 0) return { low, high, zoom: 1, spanPct: 100 }
+  const zoom = high / span
+  const spanPct = (span / high) * 100
+  const u = Math.max(0, Math.min(1, t))
+  if (u === 0) return { low, high, zoom, spanPct }
+  const nextSpan = u >= 1 ? high : span * Math.pow(zoom, u)
+  return { low: Math.max(0, high - nextSpan), high, zoom, spanPct }
+}
+
+/**
+ * Pure apparent-vs-actual visual distortion ratio for two positive prices a, b
+ * plotted above a truncated visible axis floor yMin (e.g. 92 vs 98 above 90 -> 4x apparent vs +6.52% real).
+ */
+export function truncationRatio(a: number, b: number, yMin: number) {
+  const actualPct = a > 0 ? ((b - a) / a) * 100 : NaN
+  if (yMin <= 0 || a <= yMin || b <= yMin) return { apparentRatio: 1, actualPct }
+  const hi = Math.max(a, b) - yMin
+  const lo = Math.min(a, b) - yMin
+  return { apparentRatio: lo > 0 ? hi / lo : 1, actualPct }
+}
+
 export function viewport(width: number, seconds = 60, barWidth = 9) {
   let anchorTime = 0, anchorX = 0, step = seconds, spacing = barWidth
   const x = (t: number) => anchorX + (t - anchorTime) / step * spacing
@@ -64,6 +97,10 @@ export function scaleEngine() {
     y: (p: number) => height * (0.5 - (p - center.x) / span.x),
     price: (y: number) => center.x + span.x * (0.5 - y / height),
     get span() { return span.x },
+    setBounds(low: number, high: number, h: number) {
+      height = h
+      show((low + high) / 2, Math.max(1e-9, high - low))
+    },
     update(low: number, high: number, h: number, atr: number, mode: ScaleMode, dt: number, reset = false) {
       height = h
       const mid = (low + high) / 2

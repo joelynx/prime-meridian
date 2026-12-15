@@ -10,5 +10,5 @@
     "strict": true,
     "noEmit": true
   },
-  "include": ["src/core/**/*.ts"]
+  "include": ["src/core/**/*.ts", "src/modules/**/*.ts", "src/svg/**/*.ts"]
 }

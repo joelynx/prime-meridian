@@ -1,6 +1,6 @@
 import { build } from 'esbuild'
 import { resolve, dirname } from 'node:path'
-import { readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { gzipSync } from 'node:zlib'
 
 // Resolve only project sources. No package lookup in ancestor directories.
@@ -35,7 +35,25 @@ Object.defineProperty(document.currentScript,'createChart',{value:createChart})`
   outfile: 'dist/chart.iife.js',
 })
 
-// Emit canonical raw & gzipped bundle metrics so README/DECISIONS never drift.
+// Build each optional pure-core Field Module independently so lean hosts pay 0 bytes unless imported.
+await mkdir('dist/modules', { recursive: true })
+const moduleFiles = (await readdir('src/modules')).filter(f => f.endsWith('.ts')).sort()
+const modules = {}
+for (const file of moduleFiles) {
+  const name = file.slice(0, -3)
+  const outfile = `dist/modules/${name}.js`
+  await build({ ...shared, entryPoints: [`src/modules/${file}`], format: 'esm', outfile })
+  const buf = await readFile(outfile)
+  const gz = gzipSync(buf, { level: 9 })
+  modules[name] = {
+    rawBytes: buf.length,
+    rawKiB: Number((buf.length / 1024).toFixed(2)),
+    gzipBytes: gz.length,
+    gzipKiB: Number((gz.length / 1024).toFixed(2)),
+  }
+}
+
+// Emit canonical raw & gzipped bundle metrics so README/DECISIONS/UI never drift.
 const bundles = {}
 for (const name of ['chart.esm.js', 'chart.iife.js', 'feed.js']) {
   const buf = await readFile('dist/' + name)
@@ -47,10 +65,16 @@ for (const name of ['chart.esm.js', 'chart.iife.js', 'feed.js']) {
     gzipKiB: Number((gz.length / 1024).toFixed(2)),
   }
 }
-await writeFile('dist/metrics.json', JSON.stringify({ bundles }, null, 2) + '\n')
+await writeFile('dist/metrics.json', JSON.stringify({ bundles, modules }, null, 2) + '\n')
 console.log(
-  'Canonical sizes:',
+  'Canonical core sizes:',
   Object.entries(bundles)
     .map(([k, v]) => `${k} ${v.rawKiB} KiB raw / ${v.gzipKiB} KiB gz`)
+    .join(' | ')
+)
+console.log(
+  'Optional modules (gz):',
+  Object.entries(modules)
+    .map(([k, v]) => `${k} +${v.gzipKiB} KiB`)
     .join(' | ')
 )

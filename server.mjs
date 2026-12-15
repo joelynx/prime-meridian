@@ -10,8 +10,10 @@ for (const file of ['index.html','embed.html','bench.html','bench-run.html','har
   if(file.endsWith('.html')) routes.set('/'+file.slice(0,-5),'public/'+file)
 }
 routes.set('/','public/index.html')
-for(const name of ['chart.esm.js','chart.iife.js','feed.js']) routes.set('/dist/'+name,'dist/'+name)
-const mime = {html:'text/html',js:'text/javascript',css:'text/css'}
+for(const name of ['chart.esm.js','chart.iife.js','feed.js','metrics.json']) routes.set('/dist/'+name,'dist/'+name)
+for(const mod of ['keystone','camera-cancel','polarity-mirror','phase-shift','market-relative','integrity-lane','activity-warp'])
+  routes.set('/dist/modules/'+mod+'.js','dist/modules/'+mod+'.js')
+const mime = {html:'text/html',js:'text/javascript',css:'text/css',json:'application/json'}
 const now = () => Math.floor(Date.now()/1000)
 const round = x => Math.round(x*100)/100
 const noise = x => {const a=Math.sin(x*71.17)*43758.545; return a-Math.floor(a)-0.5}
@@ -69,6 +71,11 @@ export function makeServer({key, request=fetch, dial=url=>new WebSocket(url)}={}
     res.setHeader('Cache-Control','no-store')
     try {
       const {pathname,searchParams:q}=new URL(req.url,'http://localhost')
+      const isDistLib = pathname==='/dist/chart.esm.js' || pathname==='/dist/chart.iife.js' || pathname.startsWith('/dist/modules/')
+      if(req.method==='OPTIONS' && isDistLib) {
+        res.writeHead(204,{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET, OPTIONS','Access-Control-Allow-Private-Network':'true'}).end()
+        return
+      }
       if(req.method!=='GET') return res.writeHead(405).end()
       if(pathname==='/healthz') {
         res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify({ok:true,mode:key?'live':'replay'}))
@@ -86,7 +93,10 @@ export function makeServer({key, request=fetch, dial=url=>new WebSocket(url)}={}
       if(!path) return res.writeHead(404).end()
       const content=await readFile(new URL(path,import.meta.url))
       const headers={'Content-Type':mime[path.split('.').pop()]+'; charset=utf-8'}
-      if(pathname==='/dist/chart.esm.js' || pathname==='/dist/chart.iife.js') headers['Access-Control-Allow-Origin']='*'
+      if(isDistLib) {
+        headers['Access-Control-Allow-Origin']='*'
+        headers['Access-Control-Allow-Private-Network']='true'
+      }
       res.writeHead(200,headers).end(content)
     } catch {res.writeHead(500).end('Unavailable')}
   })

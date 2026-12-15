@@ -2,11 +2,26 @@ import 'package:flutter/widgets.dart';
 import 'draw_command.dart';
 
 /// Two-layer RepaintBoundary Stack matching the Web Canvas2D dual-layer architecture.
-/// Give this widget bounded dimensions equal to the engine's logical viewport.
+/// Pass pre-split `baseCommands` + `overlayCommands` so hover updates keep `baseCommands`
+/// reference-identical and let Flutter's base RepaintBoundary skip rasterization.
 class ChartLayers extends StatelessWidget {
-  final List<DrawCommand> commands;
+  final List<DrawCommand> baseCommands;
+  final List<DrawCommand> overlayCommands;
 
-  const ChartLayers({super.key, required this.commands});
+  const ChartLayers._({super.key, required this.baseCommands, required this.overlayCommands});
+
+  factory ChartLayers({Key? key, required List<DrawCommand> commands}) => ChartLayers._(
+        key: key,
+        baseCommands: commands.where((c) => c.layer == DrawLayer.base).toList(growable: false),
+        overlayCommands: commands.where((c) => c.layer == DrawLayer.overlay).toList(growable: false),
+      );
+
+  factory ChartLayers.split({
+    Key? key,
+    required List<DrawCommand> baseCommands,
+    required List<DrawCommand> overlayCommands,
+  }) =>
+      ChartLayers._(key: key, baseCommands: baseCommands, overlayCommands: overlayCommands);
 
   factory ChartLayers.fromJson(List<Map<String, dynamic>> raw, {Key? key}) => ChartLayers(
         key: key,
@@ -15,13 +30,11 @@ class ChartLayers extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final baseCmds = commands.where((c) => c.layer == DrawLayer.base).toList(growable: false);
-    final overlayCmds = commands.where((c) => c.layer == DrawLayer.overlay).toList(growable: false);
     return Stack(
       fit: StackFit.expand,
       children: [
-        RepaintBoundary(child: CustomPaint(painter: ChartPainter(baseCmds))),
-        RepaintBoundary(child: CustomPaint(painter: ChartPainter(overlayCmds))),
+        RepaintBoundary(child: CustomPaint(painter: ChartPainter(baseCommands))),
+        RepaintBoundary(child: CustomPaint(painter: ChartPainter(overlayCommands))),
       ],
     );
   }

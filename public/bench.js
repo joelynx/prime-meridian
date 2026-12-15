@@ -2,7 +2,7 @@ import {history} from '/dist/feed.js'
 import {extend} from './dataset.js'
 
 const $=id=>document.getElementById(id)
-const names={meridian:'Meridian',lightweight:'Lightweight Charts',uplot:'uPlot'}
+const names={meridian:'Prime Meridian',lightweight:'Lightweight Charts',uplot:'uPlot'}
 const rows={}
 for(const [key,name] of Object.entries(names)) {
   const row=$('scores').insertRow()

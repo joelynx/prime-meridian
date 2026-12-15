@@ -19,6 +19,43 @@ class Pin {
 
 enum ScaleMode { auto, locked }
 
+class FloorProjection {
+  final double low;
+  final double high;
+  final double zoom;
+  final double spanPct;
+
+  const FloorProjection({required this.low, required this.high, required this.zoom, required this.spanPct});
+}
+
+class TruncationRatio {
+  final double apparentRatio;
+  final double actualPct;
+
+  const TruncationRatio({required this.apparentRatio, required this.actualPct});
+}
+
+/// Exact Dart port of `unfoldedRange()` in `src/core/ScaleEngine.ts`.
+FloorProjection unfoldedRange(double low, double high, double t) {
+  final span = high - low;
+  if (low <= 0 || span <= 0) return FloorProjection(low: low, high: high, zoom: 1, spanPct: 100);
+  final zoom = high / span;
+  final spanPct = (span / high) * 100;
+  final u = t.clamp(0.0, 1.0);
+  if (u == 0) return FloorProjection(low: low, high: high, zoom: zoom, spanPct: spanPct);
+  final nextSpan = u >= 1 ? high : span * math.pow(zoom, u).toDouble();
+  return FloorProjection(low: math.max(0.0, high - nextSpan), high: high, zoom: zoom, spanPct: spanPct);
+}
+
+/// Exact Dart port of `truncationRatio()` in `src/core/ScaleEngine.ts`.
+TruncationRatio truncationRatio(double a, double b, double yMin) {
+  final actualPct = a != 0 ? ((b - a) / a) * 100 : 0.0;
+  if (yMin <= 0 || a <= yMin || b <= yMin) return TruncationRatio(apparentRatio: 1, actualPct: actualPct);
+  final hi = math.max(a, b) - yMin;
+  final lo = math.min(a, b) - yMin;
+  return TruncationRatio(apparentRatio: lo > 0 ? hi / lo : 1, actualPct: actualPct);
+}
+
 class WindowSpan {
   final int a;
   final int b;

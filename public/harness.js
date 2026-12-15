@@ -58,7 +58,7 @@ function midpoint(chart) {
 
 async function lifecycle() {
   const data = fixture(180)
-  for(let i=0; i<50; i++) {
+  for(let i=0; i<60; i++) {
     await mounted({},async chart=>{
       chart.subscribe(()=>{})
       chart.setHistory(data)
@@ -79,10 +79,10 @@ async function lifecycle() {
       equal(active.activeTimers,1,'Long press timer')
       equal(active.activeRafs,1,'Pending frame')
     })
-    $('cycles').textContent=(i+1)+' / 50'
+    $('cycles').textContent=(i+1)+' / 60'
   }
   $('residual').textContent='0'
-  return '50 mid-hold destroys · 100 canvases released'
+  return '60 mid-hold destroys · 120 canvases released'
 }
 
 function adversarial(chart) {
@@ -255,6 +255,41 @@ async function hygiene(chart) {
   return 'No raw arrays on chart, DOM or window'
 }
 
+async function declaredFloor(chart) {
+  chart.setHistory(Array.from({length:45},(_,i)=>{
+    const p=92+(i/44)*6
+    return {time:minute(i),open:p-0.2,high:p+0.4,low:p-0.4,close:p}
+  }))
+  await frame()
+  const before=chart.getDiagnostics()
+  check(before.priceRange.low>85,'Expected cropped positive floor before unfold')
+  chart.setUnfold(1)
+  await frame()
+  equal(chart.getDiagnostics().priceRange.low,0,'True-zero unfold floor')
+  chart.setUnfold(0)
+  await frame()
+  // Direct Y-axis click stamps a level with zero Shift+Click modifier
+  const {plot}=chart.getDiagnostics()
+  click(plot.left+plot.width+24,plot.top+plot.height/2)
+  await frame()
+  equal(chart.getDiagnostics().levels,1,'Direct Y-axis level stamp')
+  return 'Declared Floor $0 unfold + direct-click Y-axis level'
+}
+
+async function modularPlugins(chart) {
+  chart.setHistory(fixture(120))
+  await frame()
+  const {keystonePlugin}=await import('/dist/modules/keystone.js')
+  const unuse=chart.use(keystonePlugin())
+  await frame()
+  const desc=chart.describe()
+  check(desc.plugins.some(p=>p.id==='keystone') && 'keystone' in desc.pluginDetails,'Plugin not active in describe()')
+  unuse()
+  await frame()
+  equal(chart.getDiagnostics().plugins.length,0,'Plugin did not unmount')
+  return 'Lazy dynamic import, use(), describe() & clean unmount'
+}
+
 const tests = [
   ['Lifecycle and cleanup',lifecycle],
   ['Adversarial stream',()=>mounted({},adversarial)],
@@ -263,7 +298,9 @@ const tests = [
   ['Price Memory Ray',()=>mounted({visibleBars:10},ray)],
   ['100k-bar pan',()=>mounted({visibleBars:2000},stress)],
   ['Pointer and keyboard input',()=>mounted({},gestures)],
-  ['Data hygiene',()=>mounted({},hygiene)]
+  ['Data hygiene',()=>mounted({},hygiene)],
+  ['Declared Floor & direct clicks',()=>mounted({},declaredFloor)],
+  ['Modular plugin lifecycle',()=>mounted({},modularPlugins)]
 ]
 const items=tests.map(([title],i)=>{
   const li=document.createElement('li')
@@ -282,10 +319,12 @@ async function run(){
   $('run').disabled=true
   $('report').hidden=true
   host.hidden=false
-  $('banner').textContent=document.title='Running 0/8'
+  const total=tests.length
+  $('banner').textContent=document.title='Running 0/'+total
   $('banner').dataset.state=''
   $('progress').value=0
-  $('elapsed').textContent='0 / 8'
+  $('progress').max=total
+  $('elapsed').textContent='0 / '+total
   for(const id of ['cycles','residual','fps','p95']) $(id).textContent='—'
   items.forEach((_,i)=>result(i,'','Waiting'))
   const begin=performance.now()
@@ -301,12 +340,12 @@ async function run(){
       result(i,'FAIL',error.message)
     }
     $('progress').value=i+1
-    $('elapsed').textContent=(i+1)+' / 8'
-    $('banner').textContent='Running '+(i+1)+'/8'
+    $('elapsed').textContent=(i+1)+' / '+total
+    $('banner').textContent='Running '+(i+1)+'/'+total
   }
-  const outcome=passed===tests.length?'PASS':'FAIL'
+  const outcome=passed===total?'PASS':'FAIL'
   $('banner').dataset.state=outcome
-  $('banner').textContent=document.title=outcome+' '+passed+'/8'
+  $('banner').textContent=document.title=outcome+' '+passed+'/'+total
   $('elapsed').textContent=((performance.now()-begin)/1000).toFixed(2)+' s'
   host.hidden=true
   $('report').hidden=false
