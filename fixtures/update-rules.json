@@ -1,0 +1,167 @@
+{
+  "seconds": 60,
+  "events": [
+    {
+      "kind": "history",
+      "replace": true,
+      "bars": [
+        {
+          "time": 1704067020,
+          "open": 100,
+          "high": 102,
+          "low": 99,
+          "close": 101
+        },
+        {
+          "time": 1704067080,
+          "open": 101,
+          "high": 104,
+          "low": 100,
+          "close": 103
+        },
+        {
+          "time": 1704067200,
+          "open": 103,
+          "high": 103.5,
+          "low": 102.5,
+          "close": 103
+        }
+      ]
+    },
+    {
+      "kind": "tick",
+      "timestamp": 1704067200,
+      "price": 105
+    },
+    {
+      "kind": "tick",
+      "timestamp": 1704067200,
+      "price": 98
+    },
+    {
+      "kind": "tick",
+      "timestamp": 1704067200,
+      "price": 103
+    },
+    {
+      "kind": "tick",
+      "timestamp": 1704067200,
+      "price": 103
+    },
+    {
+      "kind": "tick",
+      "timestamp": 1704067260,
+      "price": 106
+    },
+    {
+      "kind": "tick",
+      "timestamp": 1704067200,
+      "price": 111
+    },
+    {
+      "kind": "tick",
+      "timestamp": 1704067200,
+      "price": 111
+    },
+    {
+      "kind": "history",
+      "replace": false,
+      "bars": [
+        {
+          "time": 1704067140,
+          "open": 103,
+          "high": 104.5,
+          "low": 102,
+          "close": 103.2
+        },
+        {
+          "time": 1704067200,
+          "open": 103,
+          "high": 105,
+          "low": 98,
+          "close": 103.1
+        }
+      ]
+    }
+  ],
+  "accepted": [
+    null,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    null
+  ],
+  "expectedBars": [
+    {
+      "time": 1704067020,
+      "open": 100,
+      "high": 102,
+      "low": 99,
+      "close": 101,
+      "volume": null
+    },
+    {
+      "time": 1704067080,
+      "open": 101,
+      "high": 104,
+      "low": 100,
+      "close": 103,
+      "volume": null
+    },
+    {
+      "time": 1704067140,
+      "open": 103,
+      "high": 104.5,
+      "low": 102,
+      "close": 103.2,
+      "volume": null
+    },
+    {
+      "time": 1704067200,
+      "open": 103,
+      "high": 111,
+      "low": 98,
+      "close": 103,
+      "volume": null
+    },
+    {
+      "time": 1704067260,
+      "open": 106,
+      "high": 106,
+      "low": 106,
+      "close": 106,
+      "volume": null
+    }
+  ],
+  "expectedGaps": [],
+  "lastSeenChecks": [
+    {
+      "before": 4,
+      "price": 104,
+      "expected": {
+        "index": 3,
+        "kind": "hit"
+      }
+    },
+    {
+      "before": 4,
+      "price": 110.5,
+      "expected": {
+        "index": 3,
+        "kind": "hit"
+      }
+    },
+    {
+      "before": 4,
+      "price": 150,
+      "expected": {
+        "index": -1,
+        "kind": "unseen"
+      }
+    }
+  ]
+}

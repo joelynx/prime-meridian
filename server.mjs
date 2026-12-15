@@ -70,6 +70,10 @@ export function makeServer({key, request=fetch, dial=url=>new WebSocket(url)}={}
     try {
       const {pathname,searchParams:q}=new URL(req.url,'http://localhost')
       if(req.method!=='GET') return res.writeHead(405).end()
+      if(pathname==='/healthz') {
+        res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify({ok:true,mode:key?'live':'replay'}))
+        return
+      }
       if(pathname==='/api/history') {
         const symbol=q.get('symbol'), size=Number(q.get('outputsize')??5000)
         if(!symbols.includes(symbol) || q.get('interval')!=='1min' || !Number.isInteger(size) || size<1 || size>5000)
@@ -81,7 +85,9 @@ export function makeServer({key, request=fetch, dial=url=>new WebSocket(url)}={}
       const path=routes.get(pathname)
       if(!path) return res.writeHead(404).end()
       const content=await readFile(new URL(path,import.meta.url))
-      res.writeHead(200,{'Content-Type':mime[path.split('.').pop()]+'; charset=utf-8'}).end(content)
+      const headers={'Content-Type':mime[path.split('.').pop()]+'; charset=utf-8'}
+      if(pathname==='/dist/chart.esm.js' || pathname==='/dist/chart.iife.js') headers['Access-Control-Allow-Origin']='*'
+      res.writeHead(200,headers).end(content)
     } catch {res.writeHead(500).end('Unavailable')}
   })
 

@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: prime-meridian
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: TWELVE_DATA_API_KEY
+        sync: false

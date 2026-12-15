@@ -4,3 +4,7 @@ node_modules/
 dist/
 *.log
 .DS_Store
+flutter/.dart_tool/
+flutter/build/
+flutter/.flutter-plugins
+flutter/.flutter-plugins-dependencies

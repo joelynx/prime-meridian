@@ -1,0 +1,35 @@
+name: Prime Meridian CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  node-core-and-svg:
+    name: Node 24 · Typecheck, AST Purity, Fuzz & SVG
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm run verify
+
+  flutter-core-and-web:
+    name: Flutter · Analyze, Parity Tests & Web Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - working-directory: flutter
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+          if [ -f lib/main.dart ]; then flutter build web --release; fi

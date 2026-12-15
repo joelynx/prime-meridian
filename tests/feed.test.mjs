@@ -122,6 +122,14 @@ test('public harness route, auto-run entry and module are served from the allowl
   assert.match(source,/get\('run'\)===['"]1['"]/)
   for(const path of ['/','/bench','/embed'])
     assert.match(await (await fetch(root+path)).text(),/href="\/harness"/)
+  const health=await fetch(root+'/healthz')
+  assert.equal(health.status,200)
+  assert.equal((await health.json()).ok,true)
+  const esm=await fetch(root+'/dist/chart.esm.js')
+  assert.equal(esm.status,200)
+  assert.equal(esm.headers.get('access-control-allow-origin'),'*')
+  const api=await fetch(root+query)
+  assert.equal(api.headers.get('access-control-allow-origin'),null)
 })
 test('stream client backs off, requests missing minutes, merges and cancels on close',async t=>{
   const original={fetch,WebSocket}
