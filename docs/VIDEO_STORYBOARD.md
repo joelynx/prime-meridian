@@ -1,134 +1,284 @@
-# Prime Meridian — Video Storyboard, Critic Rehearsal & LinkedIn Guide
+# Prime Meridian: Editable On-Screen Video Text (Option C x Twelve Data Docs)
 
-A plain-English, shot-by-shot recording plan designed so anyone—even with zero finance or charting background—can follow the problem, see the visual proof in seconds, and appreciate the engineering craft underneath.
+Edit any line directly in this file. Every piece of text that appears on screen in the 1:50 (`110 s`) video is listed below in exact playback order, mapped to **Option C's Left-Rail Split-Pane** layout (styled after `https://twelvedata.com/docs/`).
 
----
-
-## Pre-Recording 5-Minute Checklist
-
-1. **Use a physical 60 Hz (or 120 Hz) monitor** — avoid Remote Desktop / virtual displays so `/bench` records true native display VSync (`60.0 FPS` instead of a 32 Hz RDP cap).
-2. **Set browser window to `1440 × 900` (or `1920 × 1080` at 100% zoom)**, hide personal bookmarks bar, and close extra notifications.
-3. **Start the live server locally** (`npm run dev` in `prime-meridian/`) and confirm the top-right status badge reads green **`Live`** on `BTC/USD`.
-4. **Keep 3 tabs pre-opened (in order):**
-   - Tab 1: `http://127.0.0.1:3000/` (Main terminal)
-   - Tab 2: `http://127.0.0.1:3000/harness?run=1` (Wait to refresh until Scene 6)
-   - Tab 3: `http://127.0.0.1:3000/bench` (Ready to click **Run benchmark**)
-5. **Keep one clean terminal window ready** with `npm run verify` and `cd flutter && flutter test` ready in history.
+- **Keep headlines short** (roughly 5 to 10 words) so they stay readable on a phone screen with sound muted.
+- **Sublines** sit directly underneath the headline in the left narrative column (1 to 2 short sentences max; leave blank if you want a shot to feel quieter).
+- **Spec rows** sit at the bottom of the left column (like Twelve Data Docs parameter/metadata rows; leave blank or trim any row you don't want).
+- **Route pill** is the subtle blue outlined monospace tag above the headline (e.g. `/declared-floor`), borrowed directly from Twelve Data Docs.
 
 ---
 
-## Full Walkthrough Storyboard (~3m 20s)
+## Global Left-Rail Elements (Always Visible in Split-Pane Shots)
 
-### Scene 1 — The Everyday Hook (0:00 – 0:25)
-- **On screen:** Tab 1 (`/`). Immediately click **`92→98 Proof`** in the top header. Zoom in slightly or gesture across the tall green curve climbing from bottom to top.
-- **Voiceover (plain English, zero jargon):**
-  > *"Look at this chart. It climbs all the way from the bottom of the screen to the top. If you glanced at it, you'd think the price exploded. Now look at the numbers on the right: it went from 92 to 98. That's only a 6.5% move. Because the axis quietly started at 90, a 6.5% bump looks four times bigger than it really is. Every financial chart on earth does this silently, every single second."*
-- **Visual cue:** Hover over the curve so the crosshair readout shows the apparent vs actual move, and let the viewer notice the bottom sawtooth edge reading **`×11 zoom · Show $0`**.
-
-### Scene 2 — The One-Click Reveal: Declared Floor (0:25 – 0:50)
-- **On screen:** Move cursor straight to the bottom-right **`×11 zoom · Show $0`** pill and click it. Pause for 2 full seconds as the 350ms logarithmic animation unfolds down to `$0`.
-- **Voiceover:**
-  > *"So we built **Declared Floor**. Whenever zero is cropped off-screen, Prime Meridian draws a physical paper-tear along the bottom and declares the vertical zoom factor. Click **Show $0** once, and the chart smoothly unfolds logarithmically to true zero. Watch what happens: the entire visible price window collapses into the top 8.9% of the screen—while a translucent ghost curve stays anchored underneath, so you can see both the magnified pattern and the true proportion in the same frame."*
-- **Visual cue:** Point to **`TRUE ZERO FLOOR`**, **`8.90% of price · Restore`**, and the faint indigo ghost contour. Click **`Restore`** once to show it snaps back cleanly.
-
-### Scene 3 — Explaining the Twelve Data Challenge from Scratch (0:50 – 1:25)
-- **On screen:** Click the **`Simulation`** badge (or reload `/`) to return to live **`BTC/USD`** (green **`Live`** pill, `5,000 bars`). Demonstrate 4 smooth actions with plain clicks:
-  1. Drag/scroll smoothly across live candles.
-  2. Click a candle to **Chrono-Pin** it, then click `5m` → `15m` → `1m` (show it stays locked on the exact pixel with shaded sub-candle footprint).
-  3. Hover any price so the **Memory Ray** traces back to the last candle that touched that price, then click the inline **`Pin`** chip to jump there.
-  4. Click directly on the **Y-axis** to stamp a price level, then click its **`×`** button to delete it.
-- **Voiceover:**
-  > *"Here's what the Twelve Data charting challenge was really about. Real market feeds aren't clean CSV files: prices stream in live, duplicate ticks arrive, networks drop out, and users pan across 100,000 candles while switching timeframes. Most apps pull in massive frameworks to handle that. Prime Meridian builds the entire engine from scratch in **13.32 kilobytes gzipped** with zero runtime dependencies—and every core tool works with plain clicks, no hidden keyboard shortcuts."*
-
-### Scene 4 — "Combining the Best Ideas Across the Playing Field" (1:25 – 2:05)
-- **On screen:** Point to the footer: **`Core: 13.32 KiB gz (lean)`**. Click **`Modules (0/7)`** in the top header so the drawer slides open.
-- **Voiceover:**
-  > *"After freezing our hackathon submission, I studied the other standout entries on the playing field and asked one question: what could you get if you combined a lean portable core with everyone's strongest ideas—without bloating the default experience?"*
-- **On screen action:**
-  1. Switch chart to **`5m`**.
-  2. In the drawer, toggle **`Clock-Phase Shift`** (`+1.16 KiB` gz, credited to `JahanzaibMohsin9/second-look`). Close drawer or slide the `+1m / +2m` offset slider right inside the drawer and watch fragile candles light up and flip color!
-  3. Toggle **`Keystone Candles`** (`+0.65 KiB` gz, original) and **`Entropy Regime`** (`+1.02 KiB` gz, credited to `HyperionBurn/kairos`).
-  4. Close the drawer and point to the clean stacked badges on the chart and the live footer readout (`Loaded: 16.14 KiB gz`).
-- **Voiceover:**
-  > *"Every extra lens is a strict pure-core plugin loaded lazily on demand. By default you pay zero bytes for them. Turn on Clock-Phase Shift—inspired by Second Look—and slide the minute offset to expose candles whose red or green color was just clock-boundary luck. Add Keystone Candles and Kairos-inspired Entropy Regimes, and the footer tracks every byte live. Even with all seven modules and the live feed loaded, the entire suite stays at 20.39 kilobytes gzipped—and every peer inspiration is explicitly credited."*
-
-### Scene 5 — True 3-Target Portability, Not Vaporware (2:05 – 2:30)
-- **On screen:** Cut briefly to terminal / GitHub Actions CI page (showing both green jobs: `Node 24 · Typecheck, AST Purity, Fuzz & SVG` and `Flutter · Analyze, Parity Tests & Web Build`), plus a quick flash of `docs/snapshot.svg`.
-- **Voiceover:**
-  > *"Because the core engine only emits flat drawing primitives—rectangles, lines, circles, and text with zero browser APIs—we enforce purity with a TypeScript compiler AST guard and compile against three real targets: Web Canvas2D, deterministic Node SVG, and a locally compiled Flutter and Dart package that runs the exact same cross-language golden test vectors in CI with zero Material dependencies."*
-
-### Scene 6 — Proof Under Fire: `/harness` & `/bench` (2:30 – 3:00)
-- **On screen:**
-  1. Switch to Tab 2 (`/harness?run=1`), refresh so the live progress bar sweeps to **`PASS 10/10`** (`60/60` mid-hold destroys, `0` residual listeners/timers/canvases).
-  2. Switch to Tab 3 (`/bench`), click **Run benchmark** (or cut cleanly to the finished table comparing Prime Meridian vs Lightweight Charts 5.0.8 vs uPlot 1.6.31 on 100,000 candles).
-- **Voiceover:**
-  > *"To prove it doesn't leak or stall, our public API harness mounts and destroys the chart 60 times mid-gesture and verifies zero leftover timers, listeners, or canvases—passing 10 out of 10 checks. And on 100,000 real-plus-resampled candles in isolated iframes, Prime Meridian ships at a sixth the size of Lightweight Charts, paints its first candle in 12 milliseconds, matches uPlot's 100k build speed, and leaves zero teardown residuals."*
-
-### Scene 7 — Clean Close & Freeze Boundary (3:00 – 3:20)
-- **On screen:** Return to Tab 1 (live BTC/USD with `92→98` or crisp live view) with the repo link overlaid cleanly.
-- **Voiceover:**
-  > *"Our original Meridian repository remains completely untouched at its submission commit for hackathon judging. Prime Meridian is the post-freeze exploration—combining outsider clarity, lean engineering rigor, and credit to the builders who made this challenge so much fun. Thanks for watching."*
+- **Wordmark:** `prime meridian` *(bold `prime` + light `meridian`, mirroring `twelvedata`)*
+- **Top right tag:** `V2 · 1:50`
+- **Chapter Navigation Items (4 items in sidebar):**
+  1. `01 · Declared Floor` *(badge: `New`)*
+  2. `02 · Core Engine` *(badge: `13.32 KiB`)*
+  3. `03 · Field Modules` *(badge: `7 optional`)*
+  4. `04 · Portability & Bench` *(badge: `CI green`)*
 
 ---
 
-## Optional 90-Second LinkedIn Cut
+## PART 1: The Everyday Axis Hook (`0:00 – 0:22`)
 
-If posting natively on LinkedIn where shorter clips retain higher watch-through, cut to 4 tight beats:
-1. **0:00–0:20:** Scene 1 (`92 → 98` looks 4× bigger when cropped at 90).
-2. **0:20–0:40:** Scene 2 (One click on `Show $0` -> `TRUE ZERO FLOOR` + ghost contour).
-3. **0:40–1:05:** Scene 4 (`13.32 KiB` lean core + lazy-loading credited Field Modules like `Clock-Phase Shift` & `Entropy Regime`).
-4. **1:05–1:30:** Scene 6 (`/bench` 100k comparison + 3-target CI green badge + freeze-honesty closing line).
+### Shot 1A (`0:00 – 0:04`): Animated 92 vs 98 Bar Chart (Cropped at 90)
+- **Active chapter:** `01 · Declared Floor`
+- **Route pill:** `/axis-problem`
+- **Badge:** `Truncated Y-axis` *(red accent style)*
+- **Headline:** `The second bar looks 4 times taller.`
+- **Subline:** `Most financial charts crop the vertical axis without marking where the cut starts.`
+- **Bottom spec rows:**
+  - `Values shown` : `92 → 98`
+  - `Y-axis floor` : `90 (unmarked)`
+  - `Visual ratio` : `4.0× taller`
+- **In-chart labels (right pane):**
+  - Left bar: `92` / `Before`
+  - Right bar: `98` / `After`
+  - Side bracket callout: `4× taller`
+
+### Shot 1B (`0:04 – 0:08`): Axis Slides Down from 90 → $0
+- **Active chapter:** `01 · Declared Floor`
+- **Route pill:** `/axis-problem`
+- **Badge:** `True zero floor` *(soft green badge)*
+- **Headline (0:04 – 0:06):** `It's a +6.5% increase.`
+- **Headline (0:06 – 0:08):** `Because the axis started at 90.`
+- **Subline:** `The real proportion only becomes obvious when the baseline is set to zero.`
+- **Bottom spec rows:**
+  - `Actual gain` : `+6.52%`
+  - `Y-axis floor` : `$0`
+  - `Visual distortion` : `None`
+- **In-chart labels (right pane):**
+  - Gap callout between bars: `+6.5%`
+  - Baseline tag: `$0 true baseline`
+
+### Shot 2A (`0:08 – 0:13`): Live App `92→98 Proof` Cropped View + Zoom onto Sawtooth Edge
+- **Active chapter:** `01 · Declared Floor`
+- **Route pill:** `/declared-floor`
+- **Badge:** `Live app` *(soft blue badge)*
+- **Headline:** `When the zero line is off-screen, the bottom edge marks the cut.`
+- **Subline:** `A sawtooth edge along the bottom shows you how much the vertical axis is zoomed in.`
+- **Bottom spec rows:**
+  - `Visible zoom` : `×11 vertical`
+  - `Floor status` : `Cropped at 91.65`
+  - `Action` : `Click Show $0`
+
+### Shot 2B (`0:13 – 0:19`): Live App Click `Show $0` → Unfolds to `TRUE ZERO FLOOR`
+- **Active chapter:** `01 · Declared Floor`
+- **Route pill:** `/declared-floor`
+- **Badge:** `TRUE ZERO FLOOR` *(soft green badge)*
+- **Headline (0:13 – 0:16):** `Click Show $0 to drop the axis to zero.`
+- **Headline (0:16 – 0:19):** `The faint curve keeps the original shape visible.`
+- **Subline:** `The actual 92 to 98 move shrinks down to its true height at the top, while a faint 11× outline stays underneath so you can still read the shape.`
+- **Bottom spec rows:**
+  - `Real price band` : `8.90% of plot`
+  - `Ghost contour` : `11× shape`
+  - `Unfold curve` : `350 ms log scale`
+
+### Shot 2C (`0:19 – 0:22`): Live App Click `Restore`
+- **Active chapter:** `01 · Declared Floor`
+- **Route pill:** `/declared-floor`
+- **Badge:** `Reversible` *(soft blue badge)*
+- **Headline:** `Click Restore to switch back.`
+- **Subline:** `Inspect the actual scale for a second, then switch back into normal trading view.`
+- **Bottom spec rows:**
+  - `Transition` : `One-click toggle`
+  - `Modifiers needed` : `None`
 
 ---
 
-## LinkedIn Post Draft (Judging-Safe & Credit-Forward)
+## PART 2: Explaining the Challenge & Lean Core (`0:22 – 0:42`)
 
-> After submitting **Meridian** for the Twelve Data charting hackathon (which stays completely frozen at its submission commit while judging wraps up), I kept asking one question:
->
-> **What could you get if you combined the leanest portable core with the strongest ideas from across the entire hackathon playing field?**
->
-> So in a separate post-freeze repo—**Prime Meridian**—I explored two things:
->
-> 1️⃣ **Declared Floor (`92 → 98` shouldn't look 4× bigger silently):** Every financial chart crops its Y-axis. Prime Meridian draws a physical bottom tear declaring the exact zoom factor (`×11 zoom`) and lets you click **`Show $0`** once to logarithmically unfold to true zero—while keeping a translucent magnified ghost contour underneath so you see both the pattern and the true proportion together.
->
-> 2️⃣ **Lean core by default (`13.32 KiB` gz), opt-in Field Modules on demand:** Instead of bloating the core bundle, every extra analytical lens is a pure TypeScript plugin lazy-loaded via dynamic `import()`—bringing together original lenses (`Keystone`, `Camera-Cancel`, `Polarity Mirror`) alongside clean-room inspirations crediting peer builders from the challenge (`second-look`, `undertow`, `kairos`, `tape`, `td-live-charts`, and `candor-chart`). Even with live transport and all 7 modules loaded, the entire suite stays at `20.39 KiB` gz.
->
-> Under the hood: zero runtime browser dependencies, TypeScript AST purity checks, 200-seed / 360k-tick chaos fuzzing, 60 mid-hold destroy leak checks (`0` residuals), and 3 verified render targets (**Web Canvas2D**, **Node SVG**, and a locally compiled **Flutter / Dart** package passing shared golden vector tests in CI).
->
-> Huge respect to the Twelve Data team for designing such a fun engineering challenge—and to every builder whose repos pushed my thinking further.
->
-> *(Link to live demo + repo in comments once ready to publish.)*
+### Shot 3A (`0:22 – 0:29`): Full-Width Twelve Data Spec Sheet (What the Challenge Asked For)
+*(Left sidebar smoothly retracts for a calm full-width editorial card)*
+- **Top section label:** `TWELVE DATA CHARTING HACKATHON · BRIEF`
+- **Card title:** `What the Twelve Data challenge asked for`
+- **Rows (reveal one by one):**
+  1. **Live market feed** : `Handle 1-second ticks, repeated prices, and dropouts`
+  2. **Scalability** : `Zoom and pan across 100,000 candles without freezing the tab`
+  3. **No UI frameworks** : `Build the chart engine from scratch without any runtime dependencies`
+  4. **Portable renderer** : `Work beyond HTML, with clean support for Canvas, SVG, and Flutter`
+
+### Shot 3B (`0:29 – 0:32`): Live App `BTC/USD` Pan & Zoom
+- **Active chapter:** `02 · Core Engine`
+- **Route pill:** `/core`
+- **Badge:** `13.32 KiB gz` *(soft green badge)*
+- **Headline:** `The Core Bundle is 13.32 KiB (gzipped).`
+- **Subline:** `This is live BTC/USD streaming straight from Twelve Data, running with zero external libraries.`
+- **Bottom spec rows:**
+  - `Live series` : `BTC/USD · 5,000 bars`
+  - `Core gzip` : `13.32 KiB`
+  - `Dependencies` : `0`
+
+### Shot 3C (`0:32 – 0:36`): Live App Chrono-Pin (`1m → 5m → 15m → 1m`)
+- **Active chapter:** `02 · Core Engine`
+- **Route pill:** `/chrono-pin`
+- **Badge:** `0 px drift` *(soft blue badge)*
+- **Headline:** `Click a candle to pin it across timeframes.`
+- **Subline:** `Switch between 1m, 5m, and 15m without losing the exact moment you were inspecting.`
+- **Bottom spec rows:**
+  - `Anchor drift` : `0 px`
+  - `Sub-candle span` : `Shaded footprint`
+  - `Trigger` : `Plain click`
+
+### Shot 3D (`0:36 – 0:39`): Live App Memory Ray Hover + Inline `Pin` Chip
+- **Active chapter:** `02 · Core Engine`
+- **Route pill:** `/memory-ray`
+- **Badge:** `Segment tree` *(soft blue badge)*
+- **Headline:** `Hover any price to see when it last traded.`
+- **Subline:** `It traces back to the last candle that touched that price and lets you jump straight to it.`
+- **Bottom spec rows:**
+  - `Lookup engine` : `Binary segment tree`
+  - `100k speedup` : `4,458× vs full scan`
+  - `Jump action` : `Click Pin chip`
+
+### Shot 3E (`0:39 – 0:42`): Live App Direct-Click Y-Axis Price Level & `×` Clear
+- **Active chapter:** `02 · Core Engine`
+- **Route pill:** `/price-levels`
+- **Badge:** `cr: candor-chart` *(soft purple badge)*
+- **Headline:** `Click the Y-axis to mark a price. Click × to clear it.`
+- **Subline:** `In V2, you can mark and clear levels with plain clicks instead of holding down Shift.`
+- **Bottom spec rows:**
+  - `Stamp level` : `Click Y-axis`
+  - `Remove level` : `Click inline ×`
+  - `Inspired by` : `mirgkoner/candor-chart`
 
 ---
 
-## 10-Question Critic Rehearsal (Twelve Data / Staff Engineer Q&A)
+## PART 3: Quiet Pivot & Optional Field Modules (`0:42 – 1:12`)
 
-1. **Q: Why did you build a separate repo instead of pushing to your hackathon submission?**
-   > **A:** To keep the hackathon submission 100% fair and untouched at commit `4d404f5` while judging is underway. Prime Meridian carries over the two original commits for transparent provenance, lives in its own repo and Render service, and explicitly documents the freeze boundary at the top of the README.
+### Shot 4A (`0:42 – 0:48`): Full-Width Quiet Transition Slate
+*(Left sidebar smoothly glides away for an unhurried full-screen pause)*
+- **Top muted line:** `After the challenge ended, I spent a lot of time looking at the other submissions.`
+- **Main bold statement:** `A couple of them stood out to me, and it inspired me to start work on a V2, pairing their ideas with new ones of my own.`
+- **Bottom signature:** `Prime Meridian`
 
-2. **Q: You didn't copy code from competitor repos, right?**
-   > **A:** Zero lines copied. Every peer-inspired Field Module (`phase-shift`, `market-relative`, `integrity-lane`, `activity-warp`) is a clean-room TypeScript implementation built directly against our pure `ChartPlugin` / `DrawCommand[]` contract, passes our TypeScript AST purity guard, and links directly to the inspiring author's repository in both the UI drawer and README.
+### Shot 4B (`0:48 – 0:53`): Live App Footer Footprint & Opening `Modules (0/7)`
+- **Active chapter:** `03 · Field Modules`
+- **Route pill:** `/modules`
+- **Badge:** `Lazy loaded` *(soft blue badge)*
+- **Headline:** `Extra features only download when you turn them on.`
+- **Subline:** `By default, visitors only load the 13.32 KiB core. Optional modules are only fetched when you click to turn them on.`
+- **Bottom spec rows:**
+  - `Default core` : `13.32 KiB gz`
+  - `Optional modules` : `7 pure-core plugins`
+  - `Cost until clicked` : `0 B`
 
-3. **Q: Why bother making modules lazy when all 7 combined are only `+6.18 KiB` gz?**
-   > **A:** Both payload discipline and visual clarity. Default embedders get a `13.32 KiB` gz zero-dependency chart with zero cognitive clutter, and the plugin architecture proves new analytical lenses can be added without modifying a single line of `SeriesStore`, `ScaleEngine`, or the Canvas renderer.
+### Shot 4C (`0:53 – 1:03`): Live App `Clock-Phase Shift` Slider (`+1m → +2m → +3m`)
+- **Active chapter:** `03 · Field Modules`
+- **Route pill:** `/modules/phase-shift`
+- **Badge:** `cr: second-look` *(soft purple badge)*
+- **Headline (0:53 – 0:58):** `Shift the 5-minute clock by 1 minute.`
+- **Headline (0:58 – 1:03):** `Green candles turn red on the exact same prices.`
+- **Subline:** `Candle color depends on arbitrary minute boundaries. Sliding the clock exposes the fragile bars immediately.`
+- **Bottom spec rows:**
+  - `Module size` : `+1.16 KiB gz`
+  - `Timeframe` : `5m BTC/USD`
+  - `Inspired by` : `JahanzaibMohsin9/second-look`
 
-4. **Q: Why private `Float64Array` columns instead of normal JS candle objects?**
-   > **A:** On 100,000 candles in Node 24 (`npm run bench:core`), scanning packed `Float64Array` columns runs `2.14×` faster than object arrays (`0.29 ms` vs `0.62 ms`) with zero per-bar heap allocations—and keeping them inside a closure prevents accidental host mutation or global exposure.
+### Shot 4D (`1:03 – 1:08`): Live App Enabling `Keystone` + `Entropy Regime` + Live Footer Update
+- **Active chapter:** `03 · Field Modules`
+- **Route pill:** `/modules/suite`
+- **Badge:** `3 / 7 active` *(soft green badge)*
+- **Headline:** `Each module updates the live bundle size in the footer.`
+- **Subline:** `You can combine my own ideas with modules inspired by other entries, and every one of them runs through the same portable renderer.`
+- **Bottom spec rows:**
+  - `Keystone (original)` : `+0.65 KiB gz`
+  - `Entropy (cr: kairos)` : `+1.02 KiB gz`
+  - `Loaded total` : `16.15 KiB gz`
 
-5. **Q: How does Memory Ray stay instant across 100,000 candles?**
-   > **A:** Instead of scanning backward linearly (`0.178 ms` worst-case on unseen prices), we maintain a binary segment tree of subtree high/low envelopes and prune right-first—cutting worst-case unseen lookups to `0.000040 ms` (`4,458×` faster on the identical workload) and mixed hit lookups to `238 ns` p50.
+### Shot 4E (`1:08 – 1:12`): Full-Width Peer Credits Grid (6 Credited Projects)
+- **Top label:** `CLEAN-ROOM CREDITS`
+- **Title:** `Projects from the challenge I learned from`
+- **6 Cards:**
+  1. `second-look` (`JahanzaibMohsin9/second-look`) : `Shifts the clock boundary to show how candles flip color on the exact same prices.`
+  2. `undertow` (`youvandra/undertow`) : `Separates a coin's own move from the broader market trend moving underneath it.`
+  3. `kairos` (`HyperionBurn/kairos`) : `Uses Shannon entropy to separate clean breakouts from choppy, sideways noise.`
+  4. `tape` (`AryB16/tape`) : `Tracks bar-by-bar feed health and inspired our shared cross-language test fixtures.`
+  5. `td-live-charts` (`Mustafo-Z/td-live-charts`) : `Inspired our feed health visibility, rejected-experiments log, and portability testing.`
+  6. `candor-chart` (`mirgkoner/candor-chart`) : `Inspired direct-click Y-axis price levels and one-click × removal with no modifier keys.`
+- **Bottom soft-blue note banner:** `Core, live feed, and all 7 modules combined come to 20.39 KiB gzipped.`
 
-6. **Q: Why does Declared Floor unfold logarithmically instead of linearly?**
-   > **A:** Linear interpolation from `92–98` (`~×11` zoom) down to `0–98` dumps roughly two-thirds of the visual compression into the first fraction of the 350 ms animation, making the pull-back feel front-loaded. Logarithmic span interpolation (`span(t) = (U - L) * E^t`) spreads equal multiplicative zoom factors across equal frames, making the camera pull-back smooth and readable.
+---
 
-7. **Q: Is the Flutter package real or just a mock adapter?**
-   > **A:** It is a real, zero-Material Flutter 3.50 / Dart 3.14 package (`flutter/`) that compiles and runs both locally and in GitHub Actions CI (`flutter analyze` 0 issues, `9/9` tests, `flutter build web --release`). It implements `SeriesStore`, `ScaleEngine` (with `unfoldedRange()`), and `ChartPainter` in Dart, and passes exact parity checks against the shared `fixtures/update-rules.json` and `fixtures/scene.json` vectors emitted by our TypeScript core. We also honestly note in our parity table that the 7 TypeScript Field Modules currently execute on Web Canvas2D and Node SVG, while Flutter renders their pre-built `DrawCommand[]` streams.
+## PART 4: Portability, Stress Harness & 100k Benchmark (`1:12 – 1:38`)
 
-8. **Q: Why did your `/bench` screenshot report `32.0 FPS` instead of `60.0 FPS`?**
-   > **A:** Because our automated test workstation ran over a virtual/RDP display whose compositor caps VSync at `32.0 Hz` (`31.25 ms` per frame)—so Prime Meridian, Lightweight Charts, and uPlot all hit the exact same `32.0 FPS` ceiling. Rather than cherry-picking or faking `60 FPS`, we reported the exact observed measurement and noted Meridian's physical 60 Hz baseline (`60.0 FPS` / `16.8 ms`).
+### Shot 5A (`1:12 – 1:21`): Full-Width 3-Column Portability Proof
+- **Top label:** `04 · PORTABILITY & VERIFICATION`
+- **Headline:** `One chart engine, tested across Canvas, Node SVG, and Flutter.`
+- **Subline:** `All three targets are verified against the same golden fixtures in CI.`
+- **Column 1 (`Web Canvas2D`, `60 FPS`):**
+  - `Target` : `HTML5 Canvas2D · 2 layers`
+  - `Core` : `13.32 KiB gz · 0 dependencies`
+  - `Motion` : `Live pan · sub-pixel DPR`
+- **Column 2 (`Node SVG`, `Deterministic`):**
+  - `Output` : `docs/snapshot.svg`
+  - `Runtime` : `0 DOM · 0 canvas · 0 timers`
+  - `Parity` : `Byte-identical golden fixture`
+- **Column 3 (`GitHub Actions CI`, `Pass · main`):**
+  - Summary: `All checks passed` / `Shared golden fixtures`
+  - Job 1: `Node 24 · Core, Purity & Fuzz` (`17s`): `Typecheck strict`, `40/40 tests`, `AST purity audit`, `360k-tick fuzz + SVG parity`
+  - Job 2: `Flutter · Analyze, Parity & Web` (`1m 27s`): `flutter analyze (0 issues)`, `9/9 Dart golden parity tests`, `flutter build web --release`
 
-9. **Q: How do you handle real Twelve Data quirks—like repeated prices, minute-floored timestamps, or a network disconnect?**
-   > **A:** Live probes showed Twelve Data WebSocket quotes stamp the minute floor (`timestamp % 60 === 0`) at ~1 Hz with repeated identical prices. Our store preserves the first open on equal-timestamp ticks, advances close in arrival order while dropping exact consecutive repeats, widens wicks on delayed ticks without overwriting newer closes, and records client disconnects via `markOutage(from, to)`—rendering rose `OUTAGE` bands until REST backfill heals them.
+### Shot 5B (`1:21 – 1:29`): Live App Public API Stress Harness (`/harness` `PASS 10/10`)
+- **Active chapter:** `04 · Portability & Bench`
+- **Route pill:** `/harness`
+- **Badge:** `PASS 10/10` *(soft green badge)*
+- **Headline (1:21 – 1:25):** `The chart is mounted and destroyed mid-drag 60 times.`
+- **Headline (1:25 – 1:29):** `It leaves behind 0 timers, listeners, or canvases.`
+- **Subline:** `This automated harness checks that tearing down the chart mid-interaction cleans up every single resource.`
+- **Bottom spec rows:**
+  - `Lifecycle destroys` : `60 / 60`
+  - `Residual resources` : `0`
+  - `Checks passed` : `10 / 10`
 
-10. **Q: How do you guarantee your README numbers never go stale?**
-    > **A:** Every `npm run build` emits canonical byte counts to `dist/metrics.json`, and `npm run verify` runs `scripts/check-claims.mjs`, which fails CI if any bundle or module size in `README.md` or `DECISIONS.md` drifts from the actual build by even `0.01 KiB`.
+### Shot 5C (`1:29 – 1:38`): 100k Isolated Iframe Benchmark (`/bench`)
+- **Active chapter:** `04 · Portability & Bench`
+- **Route pill:** `/bench`
+- **Badge:** `100,000 candles` *(soft blue badge)*
+- **Headline (1:29 – 1:33.5):** `We tested 100,000 candles inside isolated iframes.`
+- **Headline (1:33.5 – 1:38):** `Prime Meridian vs Lightweight Charts vs uPlot.`
+- **Subline:** `Each engine gets the same 5,000 live Twelve Data bars plus 95,000 resampled bars, run one frame at a time.`
+- **Sweeping Spec Callouts (update smoothly as columns highlight):**
+  - Sweep 1 (`1:30–1:33`): `Bundle (raw)` : `29.68 KiB vs 176.20 KiB vs 49.13 KiB`
+  - Sweep 2 (`1:33–1:35.5`): `100k Build / First Candle` : `62.20 ms (12.20 ms first) vs 199.30 ms vs 62.10 ms`
+  - Sweep 3 (`1:35.5–1:38`): `20× Destroy Residuals` : `0 vs 480 vs 20`
+- **Honest measurement footnote (keep intact):** `Captured on 32 Hz virtual display (all 3 engines hit VSync)`
+
+---
+
+## PART 5: Closing Glide & Final Fadeaway Credits (`1:38 – 1:50`)
+
+### Shot 6A (`1:38 – 1:40`): Clean Full-Bleed Live Chart Gliding into Darkness
+- *(2.0 s serene glide, trimmed 2 s so the credits get a full 10 seconds to read)*
+
+### Shot 6B (`1:40 – 1:50`): Final Fadeaway Credits (Inspired by Twelve Data's Dark Editorial Footer)
+- **Brand Header:** `prime meridian` *(bold/light wordmark)*
+- **One-line spec summary:** `13.32 KiB core · 7 optional modules · Canvas / SVG / Flutter`
+- **4 Clean Credit Columns:**
+
+  **Column 1: Host & Documentation**
+  - `Twelve Data` *(REST API, WebSocket feed, and the charting hackathon)*
+  - `twelvedata.com/docs` *(Visual and typographic inspiration for this video and UI)*
+  - `Organizers` *(Anna Maslova, Yury Sokolov, Nick Matiushenkov, Den Abdulkerimov)*
+
+  **Column 2: Credited Hackathon Repos**
+  - `JahanzaibMohsin9/second-look` *(Jahanzeb Mohsin)*
+  - `youvandra/undertow` *(Youvandra Febrial)*
+  - `HyperionBurn/kairos` *(Wasif Waseem)*
+  - `AryB16/tape` *(Aryesh Biswas)*
+  - `Mustafo-Z/td-live-charts` *(Mustafo Ziyamukhamedov)*
+  - `mirgkoner/candor-chart` *(mirgkoner)*
+
+  **Column 3: Open-Source Benchmarks & Targets**
+  - `TradingView Lightweight Charts 5.0.8` *(Isolated 100k benchmark and API reference)*
+  - `uPlot 1.6.31` *(Isolated 100k benchmark and columnar layout reference)*
+  - `Flutter / Dart & TypeScript Compiler API` *(3-target parity and AST purity checks)*
+
+  **Column 4: Research & Craft**
+  - `Human-in-the-loop ideation & diversity research`
+    *(Maier et al. '26 · Wang et al. '25 · Lu et al. '25 · Moon et al. '26 · Artiles et al. '26 · Terwiesch et al. '26 · Vardi & Choudhary '26)*
+  - `Anti-AI-slop UI guide (birep/LLM_UI_SMELLS)`
+
+- **Bottom CTA line:** `Links to the live demo, repo, and all credited projects are in the comments.`

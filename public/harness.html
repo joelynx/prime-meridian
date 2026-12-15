@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>API harness · Prime Meridian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:,"><link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <header>
-  <a href="/" class="brand"><svg viewBox="0 0 36 32"><path fill="currentColor" stroke="none" d="M0 27 11 5h7L7 27zm11 0L22 5h7L18 27zm11 0 7-14 7 14z"/></svg>Prime Meridian</a>
+  <a href="/" class="brand"><svg viewBox="0 0 36 32"><path fill="currentColor" stroke="none" d="M0 27 11 5h7L7 27zm11 0L22 5h7L18 27zm11 0 7-14 7 14z"/></svg><span class="wordmark"><b>prime</b><span>meridian</span></span></a>
   <nav><a href="/">Chart</a><a href="/bench">Benchmark</a><a href="/embed">Embed</a><a href="/harness" aria-current="page">Harness</a></nav>
 </header>
 <main class="page qa">
@@ -29,10 +32,10 @@
       <div id="report">
         <p id="note">The harness creates a fresh chart for each check and destroys it before the next one. It uses deterministic fixtures without a provider connection.</p>
         <dl>
-          <div><dt>Lifecycle iterations</dt><dd id="cycles">—</dd></div>
-          <div><dt>Residual resources</dt><dd id="residual">—</dd></div>
-          <div><dt>Pan speed</dt><dd id="fps">—</dd></div>
-          <div><dt>95th percentile frame</dt><dd id="p95">—</dd></div>
+          <div><dt>Lifecycle iterations</dt><dd id="cycles">--</dd></div>
+          <div><dt>Residual resources</dt><dd id="residual">--</dd></div>
+          <div><dt>Pan speed</dt><dd id="fps">--</dd></div>
+          <div><dt>95th percentile frame</dt><dd id="p95">--</dd></div>
         </dl>
       </div>
       <div class="description">Synthetic inputs · Local browser metrics</div>

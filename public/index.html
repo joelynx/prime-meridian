@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prime Meridian · Modular Portable Market Chart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <link rel="icon" href="data:,">
 </head>
@@ -24,7 +27,7 @@
   <symbol id="level" viewBox="0 0 24 24"><path d="M3 12h12M18 8v8M14 12h8"/></symbol>
 </svg>
 <header>
-  <a href="/" class="brand"><svg><use href="#mark"/></svg>Prime Meridian</a>
+  <a href="/" class="brand"><svg><use href="#mark"/></svg><span class="wordmark"><b>prime</b><span>meridian</span></span></a>
   <nav><a href="/" aria-current="page">Chart</a><a href="/bench">Benchmark</a><a href="/embed">Embed</a><a href="/harness">Harness</a></nav>
   <div class="spacer"></div>
   <div class="proof-strip">
@@ -42,10 +45,10 @@
       <div><label for="symbol" id="pairname">Bitcoin / US Dollar</label>
       <div class="select"><select id="symbol" aria-label="Trading pair"><option>BTC/USD</option><option>ETH/USD</option></select></div></div>
     </div>
-    <div class="ticker"><strong id="price">—</strong><span id="change">24h</span></div>
+    <div class="ticker"><strong id="price">--</strong><span id="change">24h</span></div>
     <div class="spacer"></div>
-    <div class="stat"><span>24h high</span><b id="high">—</b></div>
-    <div class="stat"><span>24h low</span><b id="low">—</b></div>
+    <div class="stat"><span>24h high</span><b id="high">--</b></div>
+    <div class="stat"><span>24h low</span><b id="low">--</b></div>
     <div class="stat range"><span>24h range</span><div class="meter"><div id="meter"></div></div></div>
   </section>
   <section class="panel" id="panel">
@@ -54,7 +57,7 @@
         <button aria-pressed="true">1m</button><button>5m</button><button>15m</button><button>1h</button>
       </div>
       <div class="group tools">
-        <button data-feature="floor" title="Declared Floor · Expose truncated Y-axis & unfold to $0"><svg><use href="#floor"/></svg>Floor</button>
+        <button data-feature="floor" title="Declared Floor · Expose truncated Y-axis and unfold to $0"><svg><use href="#floor"/></svg>Floor</button>
         <button data-feature="ray" title="Price Memory Ray · Hover to find last trade, click Pin chip to anchor"><svg><use href="#ray"/></svg>Ray</button>
         <button data-feature="pin" title="Chrono-Pin · Click a candle, then switch timeframe"><svg><use href="#pin"/></svg>Pin</button>
         <button data-feature="caliper" title="True-scale caliper · Measure 1 median true range"><svg><use href="#ruler"/></svg>Caliper</button>
@@ -69,7 +72,7 @@
     <div class="statusline">
       <span id="summary"></span><span class="divider"></span>
       <span id="pinstatus">No pin</span><span class="divider"></span>
-      <span id="footprint">Core: 13.13 KiB gz</span>
+      <span id="footprint">Core: 13.32 KiB gz</span>
       <div class="spacer"></div>
       <div class="zoom"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button></div>
       <button id="latest" title="Clear pin and return to the last candle"><svg><use href="#tail"/></svg><span id="latestText">Latest</span></button>
@@ -90,8 +93,8 @@
 
 <dialog id="modulesDrawer">
   <div class="drawer-head"><svg><use href="#puzzle"/></svg><h2>Field Modules</h2><button id="closeModules" aria-label="Close">×</button></div>
-  <p>Lean core loads first with <strong>0 optional modules</strong>. Toggle any pure-core module below to lazy-load it on demand—combining Prime Meridian originals with credited strengths across the Twelve Data playing field.</p>
-  <div class="footprint-bar" id="drawerFootprint">Loaded bundle: <b>13.13 KiB gz</b> (core only)</div>
+  <p>Lean core loads first with <strong>0 optional modules</strong>. Toggle any pure-core module below to lazy-load it on demand, combining Prime Meridian originals with credited ideas from across the Twelve Data hackathon.</p>
+  <div class="footprint-bar" id="drawerFootprint">Loaded bundle: <b>13.32 KiB gz</b> (core only)</div>
 
   <div class="mod-group-title">Prime Meridian Originals</div>
   <div class="mod-list" id="modListOrig"></div>
