@@ -256,7 +256,7 @@ Edit any line directly in this file. Every piece of text that appears on screen 
 ### Shot 6B (`1:40 – 1:50`): Final Fadeaway Credits (Inspired by Twelve Data's Dark Editorial Footer)
 - **Brand Header:** `prime meridian` *(bold/light wordmark)*
 - **One-line spec summary:** `13.32 KiB core · 7 optional modules · Canvas / SVG / Flutter`
-- **4 Clean Credit Columns:**
+- **3 Clean Credit Columns:**
 
   **Column 1: Host & Documentation**
   - `Twelve Data` *(REST API, WebSocket feed, and the charting hackathon)*
@@ -275,10 +275,5 @@ Edit any line directly in this file. Every piece of text that appears on screen 
   - `TradingView Lightweight Charts 5.0.8` *(Isolated 100k benchmark and API reference)*
   - `uPlot 1.6.31` *(Isolated 100k benchmark and columnar layout reference)*
   - `Flutter / Dart & TypeScript Compiler API` *(3-target parity and AST purity checks)*
-
-  **Column 4: Research & Craft**
-  - `Human-in-the-loop ideation & diversity research`
-    *(Maier et al. '26 · Wang et al. '25 · Lu et al. '25 · Moon et al. '26 · Artiles et al. '26 · Terwiesch et al. '26 · Vardi & Choudhary '26)*
-  - `Anti-AI-slop UI guide (birep/LLM_UI_SMELLS)`
 
 - **Bottom CTA line:** `Links to the live demo, repo, and all credited projects are in the comments.`
